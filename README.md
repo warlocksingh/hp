@@ -1,38 +1,14 @@
-# HPminer
+# ⚡ HPminer
 
-[![Downloads](https://img.shields.io/github/downloads/warlocksingh/hp/total?label=downloads)](https://github.com/warlocksingh/hp/releases)
-[![Latest release](https://img.shields.io/github/v/release/warlocksingh/hp?label=latest)](https://github.com/warlocksingh/hp/releases/latest)
-[![Downloads of the latest release](https://img.shields.io/github/downloads/warlocksingh/hp/latest/total?label=downloads%20of%20latest)](https://github.com/warlocksingh/hp/releases/latest)
+[![Total downloads](https://img.shields.io/github/downloads/warlocksingh/hp/total?style=for-the-badge&label=total%20downloads&color=f97316)](https://github.com/warlocksingh/hp/releases)
+[![Latest release](https://img.shields.io/github/v/release/warlocksingh/hp?style=for-the-badge&label=latest&color=22c55e)](https://github.com/warlocksingh/hp/releases/latest)
+[![Downloads of the latest release](https://img.shields.io/github/downloads/warlocksingh/hp/latest/total?style=for-the-badge&label=downloads%20of%20latest&color=3b82f6)](https://github.com/warlocksingh/hp/releases/latest)
 
-NVIDIA GPU miner by [Himpool](https://himpool.com) for Linux and HiveOS. No dev fee on Himpool.
+⛏️ NVIDIA GPU miner by [Himpool](https://himpool.com) for **HiveOS** and **Linux**. ✅ **No dev fee on Himpool.**
 
-| Coin | Algorithm | Cards | Dev fee on Himpool | Dev fee on other pools |
-|---|---|---|---|---|
-| Swanomaly (SWNM) | swanomaly | RTX 30, 40 and 50 series | **0%** | 1% |
-| Pearl (PRL) | pearlhash | RTX 30, 40 and 50 series | **0%** | 0% |
+[🐝 HiveOS](#-hiveos) · [🐧 Linux](#-linux) · [🪙 Coins and fee](#-coins-and-dev-fee) · [🚀 Speed](#-speed-on-swanomaly) · [🖥️ Screen](#%EF%B8%8F-the-screen) · [🔧 Options](#-options) · [🩹 Problems](#-problems) · [❓ Questions](#-questions)
 
-The dev fee is one minute of mining in every 100. The miner's screen shows the fee and says when that minute starts and ends.
-
-Tested on the RTX 3060 Ti and RTX 5060 Ti. The other cards are built for but not tested yet: your numbers are welcome in [Issues](https://github.com/warlocksingh/hp/issues).
-
-**Contents:** [Speed](#speed-on-swanomaly) · [HiveOS](#hiveos) · [Linux](#linux) · [The screen](#the-screen) · [Options](#options) · [Problems](#problems) · [Questions](#questions)
-
-## Speed on Swanomaly
-
-The chain changes the model with every block, and each model has its own speed. A jump in your hashrate is normal. Measured with HPminer 1.35, driver 595.91:
-
-| Model | RTX 3060 Ti (100 W limit) | RTX 5060 Ti (150 W limit) | Since 1.34 |
-|---|---|---|---|
-| SWX-04 | 38.1 - 40.2 MH/s | 77.5 MH/s | same |
-| PHY-12 | 5.40 - 5.69 MH/s | 9.85 MH/s | same |
-| FIN-01 | 5.36 - 5.60 MH/s | 9.19 MH/s | +71 to 80% |
-| SWX-01 | 1.65 - 1.71 MH/s | 2.56 MH/s | +16 to 23% |
-| SPA-06 | 0.96 - 1.00 MH/s | 1.72 MH/s | 2.3x to 2.5x |
-| ATM-04 | 126 - 131 kH/s | 265 kH/s | same |
-
-The RTX 3060 Ti column is the range over five cards. The ATM-04 figure of the RTX 5060 Ti is from 1.34, which has the same ATM-04 code. One hash is one full simulation run, and every share is checked again on the CPU before it is sent.
-
-## HiveOS
+## 🐝 HiveOS
 
 1. Make a wallet for SWNM and copy your `swnm1...` address.
 2. In HiveOS open **Flight Sheets**, choose the coin and wallet, and choose **Custom** as the miner.
@@ -53,7 +29,7 @@ The miner name must match the file name, version included. To update, change the
 
 Himpool servers: `eu`, `in`, `ca` and `ru`, for example `https://in.himpool.com:1594`. Use the nearest.
 
-## Linux
+## 🐧 Linux
 
 ```
 wget https://github.com/warlocksingh/hp/releases/download/1.35/hpminer1.35.tar.gz
@@ -63,7 +39,33 @@ tar xzf hpminer1.35.tar.gz && cd hpminer1.35
 
 Check the download with `sha256sum` against the `.sha256` file next to it.
 
-## The screen
+## 🪙 Coins and dev fee
+
+| Coin | Algorithm | Cards | Dev fee on Himpool | Dev fee on other pools |
+|---|---|---|---|---|
+| Swanomaly (SWNM) | swanomaly | RTX 30, 40 and 50 series | **0%** | 1% |
+| Pearl (PRL) | pearlhash | RTX 30, 40 and 50 series | **0%** | 0% |
+
+The dev fee is one minute of mining in every 100. The miner's screen shows the fee and says when that minute starts and ends.
+
+Tested on the RTX 3060 Ti and RTX 5060 Ti. The other cards are built for but not tested yet: your numbers are welcome in [Issues](https://github.com/warlocksingh/hp/issues).
+
+## 🚀 Speed on Swanomaly
+
+The chain changes the model with every block, and each model has its own speed. A jump in your hashrate is normal. Measured with HPminer 1.35, driver 595.91:
+
+| Model | RTX 3060 Ti (100 W limit) | RTX 5060 Ti (150 W limit) | Since 1.34 |
+|---|---|---|---|
+| SWX-04 | 38.1 - 40.2 MH/s | 77.5 MH/s | same |
+| PHY-12 | 5.40 - 5.69 MH/s | 9.85 MH/s | same |
+| FIN-01 | 5.36 - 5.60 MH/s | 9.19 MH/s | +71 to 80% |
+| SWX-01 | 1.65 - 1.71 MH/s | 2.56 MH/s | +16 to 23% |
+| SPA-06 | 0.96 - 1.00 MH/s | 1.72 MH/s | 2.3x to 2.5x |
+| ATM-04 | 126 - 131 kH/s | 265 kH/s | same |
+
+The RTX 3060 Ti column is the range over five cards. The ATM-04 figure of the RTX 5060 Ti is from 1.34, which has the same ATM-04 code. One hash is one full simulation run, and every share is checked again on the CPU before it is sent.
+
+## 🖥️ The screen
 
 | Line | What it tells you |
 |---|---|
@@ -76,7 +78,7 @@ Check the download with `sha256sum` against the `.sha256` file next to it.
 
 `Target` is the best steady speed the card has reached on the running model. `%Tgt` well below 95% means that something slows the card down.
 
-## Options
+## 🔧 Options
 
 | Option | What it does |
 |---|---|
@@ -87,7 +89,7 @@ Check the download with `sha256sum` against the `.sha256` file next to it.
 
 Measure your cards without a pool: `engines/hpminer-swnm --bench`. Check that they compute correctly: `engines/hpminer-swnm --self-test`.
 
-## Problems
+## 🩹 Problems
 
 | What you see | What to do |
 |---|---|
@@ -97,7 +99,7 @@ Measure your cards without a pool: `engines/hpminer-swnm --bench`. Check that th
 | speed drops suddenly | the model changed: look at the Model line and the speed table above |
 | no shares for a few minutes | normal on slow models; see `a share per` on the Work line |
 
-## Questions
+## ❓ Questions
 
 **What does the dev fee do?** On Himpool nothing: it is 0%. On other pools the miner mines one minute in every 100 for its developer, and the screen says when. Pearl has no fee.
 
@@ -105,6 +107,6 @@ Measure your cards without a pool: `engines/hpminer-swnm --bench`. Check that th
 
 **Windows?** In work, not released yet.
 
-## License
+## 📄 License
 
 HPminer is closed source. It is free to download and use for mining; copying, forking, re-uploading, modifying and reverse engineering are not allowed ([HPminer Proprietary License 1.1](LICENSE)). Third-party licenses are inside each package under `notices/`.
