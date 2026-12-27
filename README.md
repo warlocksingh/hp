@@ -1,8 +1,9 @@
 # ⚡ HPminer
 
-[![Total downloads](https://img.shields.io/github/downloads/warlocksingh/hp/total?style=for-the-badge&label=total%20downloads&color=f97316)](https://github.com/warlocksingh/hp/releases)
-[![Latest release](https://img.shields.io/github/v/release/warlocksingh/hp?style=for-the-badge&label=latest&color=22c55e)](https://github.com/warlocksingh/hp/releases/latest)
-[![Downloads of the latest release](https://img.shields.io/github/downloads/warlocksingh/hp/latest/total?style=for-the-badge&label=downloads%20of%20latest&color=3b82f6)](https://github.com/warlocksingh/hp/releases/latest)
+[![Latest version 1.36](assets/latest.svg)](https://github.com/warlocksingh/hp/releases/latest)
+[![0% dev fee on Himpool](assets/fee.svg)](#-coins-and-dev-fee)
+[![HiveOS and Linux](assets/systems.svg)](#-hiveos)
+[![Total downloads](https://img.shields.io/github/downloads/warlocksingh/hp/total.svg?label=total%20downloads&color=c2410c&style=for-the-badge&cacheSeconds=3600)](https://github.com/warlocksingh/hp/releases)
 
 ⛏️ NVIDIA GPU miner by [Himpool](https://himpool.com) for **HiveOS** and **Linux**. ✅ **No dev fee on Himpool.**
 
