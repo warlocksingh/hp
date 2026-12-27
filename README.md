@@ -13,46 +13,97 @@ NVIDIA GPU miner by [Himpool](https://himpool.com) for Linux and HiveOS. No dev 
 
 The dev fee is one minute of mining in every 100. The miner's screen shows the fee and says when that minute starts and ends.
 
-Tested on the RTX 3060 Ti and RTX 5060 Ti. The other cards are built for but not tested yet.
+Tested on the RTX 3060 Ti and RTX 5060 Ti. The other cards are built for but not tested yet: your numbers are welcome in [Issues](https://github.com/warlocksingh/hp/issues).
+
+**Contents:** [Speed](#speed-on-swanomaly) · [HiveOS](#hiveos) · [Linux](#linux) · [The screen](#the-screen) · [Options](#options) · [Problems](#problems) · [Questions](#questions)
 
 ## Speed on Swanomaly
 
-The chain changes the model with every block, and each model has its own speed. Measured with HPminer 1.34, driver 595.91:
+The chain changes the model with every block, and each model has its own speed. A jump in your hashrate is normal. Measured with HPminer 1.35, driver 595.91:
 
-| Model | RTX 3060 Ti (100 W limit) | RTX 5060 Ti (150 W limit) |
-|---|---|---|
-| SWX-04 | 38.2 - 40.3 MH/s | 77.6 MH/s |
-| PHY-12 | 5.41 - 5.66 MH/s | 9.85 MH/s |
-| FIN-01 | 2.98 - 3.15 MH/s | 5.37 MH/s |
-| SWX-01 | 1.34 - 1.40 MH/s | 2.20 MH/s |
-| SPA-06 | 422 - 440 kH/s | 683 kH/s |
-| ATM-04 | 125 - 130 kH/s | 265 kH/s |
+| Model | RTX 3060 Ti (100 W limit) | RTX 5060 Ti (150 W limit) | Since 1.34 |
+|---|---|---|---|
+| SWX-04 | 38.1 - 40.2 MH/s | 77.5 MH/s | same |
+| PHY-12 | 5.40 - 5.69 MH/s | 9.85 MH/s | same |
+| FIN-01 | 5.36 - 5.60 MH/s | 9.19 MH/s | +71 to 80% |
+| SWX-01 | 1.65 - 1.71 MH/s | 2.56 MH/s | +16 to 23% |
+| SPA-06 | 0.96 - 1.00 MH/s | 1.72 MH/s | 2.3x to 2.5x |
+| ATM-04 | 126 - 131 kH/s | 265 kH/s | same |
 
-The RTX 3060 Ti column is the range over five cards. One hash is one full simulation run. Measure your own card with `engines/hpminer-swnm --bench`.
+The RTX 3060 Ti column is the range over five cards. The ATM-04 figure of the RTX 5060 Ti is from 1.34, which has the same ATM-04 code. One hash is one full simulation run, and every share is checked again on the CPU before it is sent.
 
 ## HiveOS
 
-Add a flight sheet with a custom miner. This is the setup for SWNM; use the version you want from [Releases](https://github.com/warlocksingh/hp/releases).
+1. Make a wallet for SWNM and copy your `swnm1...` address.
+2. In HiveOS open **Flight Sheets**, choose the coin and wallet, and choose **Custom** as the miner.
+3. Press **Setup Miner Config** and fill in:
 
 | Field | Value |
 |---|---|
-| Miner name | `hpminer1.34` |
-| Installation URL | `https://github.com/warlocksingh/hp/releases/download/1.34/hpminer1.34.tar.gz` |
+| Miner name | `hpminer1.35` |
+| Installation URL | `https://github.com/warlocksingh/hp/releases/download/1.35/hpminer1.35.tar.gz` |
 | Hash algorithm | leave empty |
 | Wallet and worker template | your `swnm1...` address |
 | Pool URL | `https://eu.himpool.com:1594` |
 | Extra config | `--backend cuda` |
 
-To use only some cards, add `--devices 0,1,2` to the extra config.
+4. Save it and start the flight sheet. Type `miner` in the rig's shell to see the screen.
+
+The miner name must match the file name, version included. To update, change the version in the miner name and in the URL.
+
+Himpool servers: `eu`, `in`, `ca` and `ru`, for example `https://in.himpool.com:1594`. Use the nearest.
 
 ## Linux
 
 ```
-tar xzf hpminer1.34.tar.gz && cd hpminer1.34
+wget https://github.com/warlocksingh/hp/releases/download/1.35/hpminer1.35.tar.gz
+tar xzf hpminer1.35.tar.gz && cd hpminer1.35
 ./hpminer --algo swnm --backend cuda --pool https://eu.himpool.com:1594 --wallet swnm1YOURADDRESS --worker rig1
 ```
 
-Check the download with the `.sha256` file next to it.
+Check the download with `sha256sum` against the `.sha256` file next to it.
+
+## The screen
+
+| Line | What it tells you |
+|---|---|
+| 📡 Pool | server, connection, answer time, last share |
+| 📦 Work | block, share difficulty, network difficulty, expected time per share and per block |
+| 🍀 Luck | your shares and blocks against what the maths expects |
+| 🧠 Model | the model that is running, in its own colour |
+| 🕒 Times | how long each model has run since the start |
+| Table | speed, target, shares, temperature, power, power limit and efficiency of each card |
+
+`Target` is the best steady speed the card has reached on the running model. `%Tgt` well below 95% means that something slows the card down.
+
+## Options
+
+| Option | What it does |
+|---|---|
+| `--devices 0,1,2` | use only these cards |
+| `--worker rig1` | the name shown on the pool |
+| `HP_ICONS=never` | (environment) no icons, for terminals that cannot show them |
+| `NO_COLOR=1` | (environment) no colours |
+
+Measure your cards without a pool: `engines/hpminer-swnm --bench`. Check that they compute correctly: `engines/hpminer-swnm --self-test`.
+
+## Problems
+
+| What you see | What to do |
+|---|---|
+| HiveOS does not install the miner | the miner name must be exactly `hpminer1.35`, and the URL must have the same version twice |
+| `idle` on a card | the self-test failed or there is no work yet; look at the lines above the table |
+| squares instead of icons | set `HP_ICONS=never` |
+| speed drops suddenly | the model changed: look at the Model line and the speed table above |
+| no shares for a few minutes | normal on slow models; see `a share per` on the Work line |
+
+## Questions
+
+**What does the dev fee do?** On Himpool nothing: it is 0%. On other pools the miner mines one minute in every 100 for its developer, and the screen says when. Pearl has no fee.
+
+**AMD cards?** Not supported. HPminer is for NVIDIA RTX cards.
+
+**Windows?** In work, not released yet.
 
 ## License
 
