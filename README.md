@@ -39,4 +39,4 @@ Check the download with the `.sha256` file next to it.
 
 ## License
 
-HPminer Proprietary License 1.0: free to use for mining, no redistribution. Third-party licenses are inside each package under `notices/`. The source is private.
+HPminer is closed source. It is free to download and use for mining; copying, forking, re-uploading, modifying and reverse engineering are not allowed ([HPminer Proprietary License 1.1](LICENSE)). Third-party licenses are inside each package under `notices/`.

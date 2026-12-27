@@ -1,0 +1,58 @@
+HPminer Proprietary License, version 1.1
+
+Copyright (c) 2026 Himpool (himpool.com). All rights reserved.
+
+1. Definitions
+
+   "HPminer" means the miner released on this page: its programs, scripts,
+   documentation and the combined work as a whole.
+
+   "Third-Party Components" means the parts covered by their own licenses.
+   They are listed, with their notices, in the notices/ folder of every
+   release and remain under those licenses.
+
+2. Grant
+
+   HPminer is closed source. Subject to the conditions below, Himpool grants
+   you a limited, non-exclusive, non-transferable, revocable permission to
+   download, install and run the unmodified binary releases of HPminer for
+   mining, on hardware you own, rent or manage.
+
+3. Restrictions
+
+   You may NOT, without prior written permission from Himpool:
+   (a) copy, fork, mirror, re-upload, publish, sublicense, sell, lease or
+       rent HPminer, its source code or its binaries, in whole or in part,
+       except the copies needed to run it as granted above;
+   (b) modify HPminer, create derivative works of it, or release it or parts
+       of it under another name;
+   (c) decompile, disassemble or otherwise reverse engineer it, or extract its
+       GPU kernels, except where the law allows this regardless of this
+       license;
+   (d) remove, change or bypass its developer fee;
+   (e) remove, obscure or alter any copyright, license or attribution notice,
+       including those of the Third-Party Components.
+
+   Linking to the official download page is always allowed.
+
+   Nothing in this license restricts the rights granted to you by the
+   upstream licenses of the Third-Party Components, which you may exercise
+   by obtaining those components from their upstream sources.
+
+4. Developer fee
+
+   A release may take a developer fee as a small part of the mining time. The
+   README and the miner's own screen state the fee of each release.
+
+5. No warranty
+
+   HPminer IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+   IMPLIED. THE AUTHORS AND COPYRIGHT HOLDERS OF THE THIRD-PARTY COMPONENTS
+   DISCLAIM ALL WARRANTIES AS STATED IN THEIR RESPECTIVE LICENSES. IN NO
+   EVENT SHALL HIMPOOL BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY
+   ARISING FROM, OUT OF OR IN CONNECTION WITH HPminer OR ITS USE.
+
+6. Violations
+
+   Any use outside the grant above terminates your permission immediately.
+   Contact: via himpool.com.
