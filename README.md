@@ -3,7 +3,7 @@
 [![Latest version 1.36](assets/latest.svg)](https://github.com/warlocksingh/hp/releases/latest)
 [![0% dev fee on Himpool](assets/fee.svg)](#-coins-and-dev-fee)
 [![HiveOS and Linux](assets/systems.svg)](#-hiveos)
-[![Total downloads](https://img.shields.io/github/downloads/warlocksingh/hp/total.svg?label=total%20downloads&color=c2410c&style=for-the-badge&cacheSeconds=3600)](https://github.com/warlocksingh/hp/releases)
+[![Total downloads](assets/downloads.svg)](https://github.com/warlocksingh/hp/releases)
 
 ⛏️ NVIDIA GPU miner by [Himpool](https://himpool.com) for **HiveOS** and **Linux**. ✅ **No dev fee on Himpool.**
 
