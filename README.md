@@ -1,5 +1,9 @@
 # HPminer
 
+[![Downloads](https://img.shields.io/github/downloads/warlocksingh/hp/total?label=downloads)](https://github.com/warlocksingh/hp/releases)
+[![Latest release](https://img.shields.io/github/v/release/warlocksingh/hp?label=latest)](https://github.com/warlocksingh/hp/releases/latest)
+[![Downloads of the latest release](https://img.shields.io/github/downloads/warlocksingh/hp/latest/total?label=downloads%20of%20latest)](https://github.com/warlocksingh/hp/releases/latest)
+
 NVIDIA GPU miner by [Himpool](https://himpool.com) for Linux and HiveOS. Dev fee 0%.
 
 | Coin | Algorithm | Cards |
