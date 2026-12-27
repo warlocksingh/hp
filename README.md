@@ -1,6 +1,6 @@
 # ⚡ HPminer
 
-[![Latest version 1.36](assets/latest.svg)](https://github.com/warlocksingh/hp/releases/latest)
+[![Latest version 1.37](assets/latest.svg)](https://github.com/warlocksingh/hp/releases/latest)
 [![0% dev fee on Himpool](assets/fee.svg)](#-coins-and-dev-fee)
 [![HiveOS and Linux](assets/systems.svg)](#-hiveos)
 [![Total downloads](assets/downloads.svg)](https://github.com/warlocksingh/hp/releases)
@@ -17,8 +17,8 @@
 
 | Field | Value |
 |---|---|
-| Miner name | `hpminer1.36` |
-| Installation URL | `https://github.com/warlocksingh/hp/releases/download/1.36/hpminer1.36.tar.gz` |
+| Miner name | `hpminer1.37` |
+| Installation URL | `https://github.com/warlocksingh/hp/releases/download/1.37/hpminer1.37.tar.gz` |
 | Hash algorithm | leave empty |
 | Wallet and worker template | your `swnm1...` address |
 | Pool URL | `https://eu.himpool.com:1594` |
@@ -33,8 +33,8 @@ Himpool servers: `eu`, `in`, `ca` and `ru`, for example `https://in.himpool.com:
 ## 🐧 Linux
 
 ```
-wget https://github.com/warlocksingh/hp/releases/download/1.36/hpminer1.36.tar.gz
-tar xzf hpminer1.36.tar.gz && cd hpminer1.36
+wget https://github.com/warlocksingh/hp/releases/download/1.37/hpminer1.37.tar.gz
+tar xzf hpminer1.37.tar.gz && cd hpminer1.37
 ./hpminer --algo swnm --backend cuda --pool https://eu.himpool.com:1594 --wallet swnm1YOURADDRESS --worker rig1
 ```
 
@@ -53,18 +53,18 @@ Tested on the RTX 3060 Ti and RTX 5060 Ti. The other cards are built for but not
 
 ## 🚀 Speed on Swanomaly
 
-The chain changes the model with every block, and each model has its own speed. A jump in your hashrate is normal. Measured with HPminer 1.35 (1.36 has the same speed), driver 595.91:
+The chain changes the model with every block, and each model has its own speed. A jump in your hashrate is normal. Measured with HPminer 1.37, driver 595.91:
 
 | Model | RTX 3060 Ti (100 W limit) | RTX 5060 Ti (150 W limit) | RTX 5060 Ti since our first release |
 |---|---|---|---|
-| SWX-04 | 38.1 - 40.2 MH/s | 77.5 MH/s | +4% |
-| PHY-12 | 5.40 - 5.69 MH/s | 9.85 MH/s | 5.5x |
-| FIN-01 | 5.36 - 5.60 MH/s | 9.19 MH/s | +73% |
-| SWX-01 | 1.65 - 1.71 MH/s | 2.56 MH/s | +18% |
-| SPA-06 | 0.96 - 1.00 MH/s | 1.72 MH/s | 2.5x |
-| ATM-04 | 126 - 131 kH/s | 265 kH/s | same |
+| SWX-04 | 123 - 132 MH/s | 207.6 MH/s | 2.8x |
+| PHY-12 | 20.8 - 22.0 MH/s | 36.8 MH/s | 20x |
+| FIN-01 | 5.35 - 5.63 MH/s | 9.13 MH/s | +72% |
+| SWX-01 | 1.66 - 1.74 MH/s | 2.56 MH/s | +18% |
+| SPA-06 | 0.96 - 1.02 MH/s | 1.72 MH/s | 2.5x |
+| ATM-04 | 1.17 - 1.23 MH/s | 2.12 MH/s | 8x |
 
-The RTX 3060 Ti column is the range over five cards. The ATM-04 figure of the RTX 5060 Ti is from 1.34, which has the same ATM-04 code. One hash is one full simulation run, and every share is checked again on the CPU before it is sent.
+The RTX 3060 Ti column is the range over five cards. One hash is one full simulation run, and every share is checked again on the CPU before it is sent.
 
 ## 🖥️ The screen
 
@@ -85,6 +85,7 @@ The RTX 3060 Ti column is the range over five cards. The ATM-04 figure of the RT
 |---|---|
 | `--devices 0,1,2` | use only these cards |
 | `--worker rig1` | the name shown on the pool |
+| `--report off` | send no card report (see Questions) |
 | `HP_ICONS=never` | (environment) no icons, for terminals that cannot show them |
 | `NO_COLOR=1` | (environment) no colours |
 
@@ -94,7 +95,7 @@ Measure your cards without a pool: `engines/hpminer-swnm --bench`. Check that th
 
 | What you see | What to do |
 |---|---|
-| HiveOS does not install the miner | the miner name must be exactly `hpminer1.36`, and the URL must have the same version twice |
+| HiveOS does not install the miner | the miner name must be exactly `hpminer1.37`, and the URL must have the same version twice |
 | `idle` on a card | the self-test failed or there is no work yet; look at the lines above the table |
 | squares instead of icons | set `HP_ICONS=never` |
 | speed drops suddenly | the model changed: look at the Model line and the speed table above |
@@ -104,9 +105,11 @@ Measure your cards without a pool: `engines/hpminer-swnm --bench`. Check that th
 
 **What does the dev fee do?** On Himpool nothing: it is 0%. On other pools the miner mines one minute in every 100 for its developer, and the screen says when. Pearl has no fee.
 
+**What is the card report?** So that we can make HPminer faster on more cards, it tells Himpool its version, the system, the driver version, and for each card the name, power limit, clocks, and mean speed and power per model. No serial number, no computer name, nothing about other pools. It is sent every 15 minutes on Himpool; on other pools only during the dev fee minute. `--report off` ends it.
+
 **AMD cards?** Not supported. HPminer is for NVIDIA RTX cards.
 
-**Windows?** In work, not released yet.
+**Windows?** There is a [test build](https://github.com/warlocksingh/hp/releases/tag/1.37-windows-test) for SWNM with a guide inside. We have not run it on a Windows PC yet, so please tell us in [Issues](https://github.com/warlocksingh/hp/issues) how it goes.
 
 ## 📄 License
 
