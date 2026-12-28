@@ -2,7 +2,7 @@
 
 # ⚡ HPminer
 
-[![Latest version 1.42](assets/latest.svg)](https://github.com/warlocksingh/hp/releases/latest)
+[![Latest version 1.43](assets/latest.svg)](https://github.com/warlocksingh/hp/releases/latest)
 [![0% dev fee on Himpool](assets/fee.svg)](#-coins-and-dev-fee)
 [![HiveOS and Linux](assets/systems.svg)](#-hiveos)
 [![Total downloads](assets/downloads.svg)](https://github.com/warlocksingh/hp/releases)
@@ -19,8 +19,8 @@
 
 | Field | Value |
 |---|---|
-| Miner name | `hpminer1.42` |
-| Installation URL | `https://github.com/warlocksingh/hp/releases/download/1.42/hpminer1.42.tar.gz` |
+| Miner name | `hpminer1.43` |
+| Installation URL | `https://github.com/warlocksingh/hp/releases/download/1.43/hpminer1.43.tar.gz` |
 | Hash algorithm | leave empty |
 | Wallet and worker template | your `swnm1...` address |
 | Pool URL | `https://eu.himpool.com:1594` |
@@ -35,8 +35,8 @@ Himpool servers: `eu`, `in`, `ca` and `ru`, for example `https://in.himpool.com:
 ## 🐧 Linux
 
 ```
-wget https://github.com/warlocksingh/hp/releases/download/1.42/hpminer1.42.tar.gz
-tar xzf hpminer1.42.tar.gz && cd hpminer1.42
+wget https://github.com/warlocksingh/hp/releases/download/1.43/hpminer1.43.tar.gz
+tar xzf hpminer1.43.tar.gz && cd hpminer1.43
 ./hpminer --algo swnm --backend cuda --pool https://eu.himpool.com:1594 --wallet swnm1YOURADDRESS --worker rig1
 ```
 
@@ -61,16 +61,16 @@ The chain changes the model with every block, and each model has its own speed. 
 |---|---|---|---|---|---|---|
 | **RTX 5090** (575 W) | 975 | 156 | 72 | 68 | 33 | 11.8 |
 | **RTX 5070 Ti** (270 - 280 W) | 458 | 77 | 34.6 | 41 | 17.1 | 5.8 |
-| **RTX 5060 Ti** (150 W) ⭐ | 207 | 36.9 | 16.2 | 20.4 | 7.8 | 2.7 |
+| **RTX 5060 Ti** (150 W) ⭐ | 223 | 41.1 | 17.4 | 21.5 | 8.2 | 2.9 |
 | **RTX 4090** (350 - 450 W) | 817 | 126 | 54 | 54 | 27 | 9.1 |
 | **RTX 4070 Ti SUPER** (285 W) | 396 | 58 | 26.9 | 32 | 14.0 | 4.4 |
 | **RTX 4070 Ti** (165 W) | 357 | 56 | 24.4 | 26 | 11.5 | 4.0 |
 | **RTX 4070 SUPER** (165 - 220 W) | 336 | 49 | 22.8 | 28 | 11.9 | 3.7 |
 | **RTX 4060 Ti** (150 - 165 W) | 231 | 35 | 15.8 | 18.8 | 7.8 | 2.6 |
-| **RTX 3060 Ti** (100 W) ⭐ | 128 | 21.5 | 10.5 | 8.4 | 4.5 | 1.6 |
+| **RTX 3060 Ti** (100 W) ⭐ | 134 | 24.0 | 11.0 | 8.9 | 4.7 | 1.7 |
 | **CMP 90HX** (180 W) | 191 | 30 | 14.3 | 11.6 | 5.2 | 2.2 |
 
-⭐ Measured by us with HPminer 1.42 (RTX 3060 Ti: mean of five cards). The other rows are what cards of miners on Himpool reported with 1.39 to 1.41, the middle value of all cards of that type. Their clocks and settings differ, so take them as a guide. The faster SPA-06 of 1.42 is not in those rows.
+⭐ Measured by us with HPminer 1.43 and a core clock offset (RTX 3060 Ti +150, mean of five cards; RTX 5060 Ti +250). The other rows are what cards of miners on Himpool reported with 1.39 to 1.41, the middle value of all cards of that type. Their clocks and settings differ, so take them as a guide. The later gains on SPA-06 and PHY-12 are not in those rows.
 
 One hash is one full simulation run, and every share is checked again on the CPU before it is sent.
 
@@ -103,7 +103,7 @@ Measure your cards without a pool: `engines/hpminer-swnm --bench`. Check that th
 
 | What you see | What to do |
 |---|---|
-| HiveOS does not install the miner | the miner name must be exactly `hpminer1.42`, and the URL must have the same version twice |
+| HiveOS does not install the miner | the miner name must be exactly `hpminer1.43`, and the URL must have the same version twice |
 | `idle` on a card | the self-test failed or there is no work yet; look at the lines above the table |
 | squares instead of icons | set `HP_ICONS=never` |
 | speed drops suddenly | the model changed: look at the Model line and the speed table above |
@@ -117,7 +117,7 @@ Measure your cards without a pool: `engines/hpminer-swnm --bench`. Check that th
 
 **AMD cards?** Not supported. HPminer is for NVIDIA RTX cards.
 
-**Windows?** There is a [test build](https://github.com/warlocksingh/hp/releases/tag/1.42-windows-test) for SWNM with a guide inside. We have not run it on a Windows PC yet, so please tell us in [Issues](https://github.com/warlocksingh/hp/issues) how it goes.
+**Windows?** There is a [test build](https://github.com/warlocksingh/hp/releases/tag/1.43-windows-test) for SWNM with a guide inside. We have not run it on a Windows PC yet, so please tell us in [Issues](https://github.com/warlocksingh/hp/issues) how it goes.
 
 ## 📄 License
 
