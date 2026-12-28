@@ -1,6 +1,6 @@
 # ⚡ HPminer
 
-[![Latest version 1.39](assets/latest.svg)](https://github.com/warlocksingh/hp/releases/latest)
+[![Latest version 1.40](assets/latest.svg)](https://github.com/warlocksingh/hp/releases/latest)
 [![0% dev fee on Himpool](assets/fee.svg)](#-coins-and-dev-fee)
 [![HiveOS and Linux](assets/systems.svg)](#-hiveos)
 [![Total downloads](assets/downloads.svg)](https://github.com/warlocksingh/hp/releases)
@@ -17,8 +17,8 @@
 
 | Field | Value |
 |---|---|
-| Miner name | `hpminer1.39` |
-| Installation URL | `https://github.com/warlocksingh/hp/releases/download/1.39/hpminer1.39.tar.gz` |
+| Miner name | `hpminer1.40` |
+| Installation URL | `https://github.com/warlocksingh/hp/releases/download/1.40/hpminer1.40.tar.gz` |
 | Hash algorithm | leave empty |
 | Wallet and worker template | your `swnm1...` address |
 | Pool URL | `https://eu.himpool.com:1594` |
@@ -33,8 +33,8 @@ Himpool servers: `eu`, `in`, `ca` and `ru`, for example `https://in.himpool.com:
 ## 🐧 Linux
 
 ```
-wget https://github.com/warlocksingh/hp/releases/download/1.39/hpminer1.39.tar.gz
-tar xzf hpminer1.39.tar.gz && cd hpminer1.39
+wget https://github.com/warlocksingh/hp/releases/download/1.40/hpminer1.40.tar.gz
+tar xzf hpminer1.40.tar.gz && cd hpminer1.40
 ./hpminer --algo swnm --backend cuda --pool https://eu.himpool.com:1594 --wallet swnm1YOURADDRESS --worker rig1
 ```
 
@@ -53,16 +53,16 @@ Tested on the RTX 3060 Ti and RTX 5060 Ti. The other cards are built for but not
 
 ## 🚀 Speed on Swanomaly
 
-The chain changes the model with every block, and each model has its own speed. A jump in your hashrate is normal. Measured with HPminer 1.39, driver 595.91:
+The chain changes the model with every block, and each model has its own speed. A jump in your hashrate is normal. Measured with HPminer 1.40, driver 595.91:
 
 | Model | RTX 3060 Ti (100 W limit) | RTX 5060 Ti (150 W limit) | RTX 5060 Ti since our first release |
 |---|---|---|---|
-| SWX-04 | 124 - 132 MH/s | 208 MH/s | 2.8x |
-| PHY-12 | 20.9 - 22.2 MH/s | 36.8 MH/s | 20x |
-| FIN-01 | 9.84 - 10.4 MH/s | 15.9 MH/s | 3x |
-| SWX-01 | 6.50 - 7.41 MH/s | 15.6 MH/s | 7.2x |
-| SPA-06 | 3.28 - 3.83 MH/s | 7.89 MH/s | 11.6x |
-| ATM-04 | 1.53 - 1.61 MH/s | 2.72 MH/s | 10x |
+| SWX-04 | 124 - 133 MH/s | 208 MH/s | 2.8x |
+| PHY-12 | 21.0 - 22.2 MH/s | 36.9 MH/s | 20x |
+| FIN-01 | 10.2 - 10.8 MH/s | 16.3 MH/s | 3.1x |
+| SWX-01 | 7.75 - 9.09 MH/s | 20.4 MH/s | 9.4x |
+| SPA-06 | 3.28 - 3.81 MH/s | 7.90 MH/s | 11.6x |
+| ATM-04 | 1.53 - 1.62 MH/s | 2.73 MH/s | 10x |
 
 The RTX 3060 Ti column is the range over five cards. One hash is one full simulation run, and every share is checked again on the CPU before it is sent.
 
@@ -95,7 +95,7 @@ Measure your cards without a pool: `engines/hpminer-swnm --bench`. Check that th
 
 | What you see | What to do |
 |---|---|
-| HiveOS does not install the miner | the miner name must be exactly `hpminer1.39`, and the URL must have the same version twice |
+| HiveOS does not install the miner | the miner name must be exactly `hpminer1.40`, and the URL must have the same version twice |
 | `idle` on a card | the self-test failed or there is no work yet; look at the lines above the table |
 | squares instead of icons | set `HP_ICONS=never` |
 | speed drops suddenly | the model changed: look at the Model line and the speed table above |
@@ -109,7 +109,7 @@ Measure your cards without a pool: `engines/hpminer-swnm --bench`. Check that th
 
 **AMD cards?** Not supported. HPminer is for NVIDIA RTX cards.
 
-**Windows?** There is a [test build](https://github.com/warlocksingh/hp/releases/tag/1.39-windows-test) for SWNM with a guide inside. We have not run it on a Windows PC yet, so please tell us in [Issues](https://github.com/warlocksingh/hp/issues) how it goes.
+**Windows?** There is a [test build](https://github.com/warlocksingh/hp/releases/tag/1.40-windows-test) for SWNM with a guide inside. We have not run it on a Windows PC yet, so please tell us in [Issues](https://github.com/warlocksingh/hp/issues) how it goes.
 
 ## 📄 License
 
