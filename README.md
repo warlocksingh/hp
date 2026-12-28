@@ -74,6 +74,32 @@ The chain changes the model with every block, and each model has its own speed. 
 
 One hash is one full simulation run, and every share is checked again on the CPU before it is sent.
 
+## ⚙️ Overclock settings for Swanomaly
+
+These are the settings we use on our own cards. In HiveOS, open the OC tab of your rig for NVIDIA:
+
+| Card | Core clock offset | Locked core clock | Memory | Power limit |
+|---|---|---|---|---|
+| **RTX 3060 Ti** | +150 | none | stock | 100 W |
+| **RTX 5060 Ti**, best balance | +250 | **2700** | stock | 150 W |
+| **RTX 5060 Ti**, most hashrate | +250 | none | stock | 150 W |
+| **RTX 5060 Ti**, least power | +250 | 2500 | stock | 150 W |
+
+What the lock does on the RTX 5060 Ti, average over all models:
+
+| Locked core clock | Speed | Power | Hashes per watt |
+|---|---|---|---|
+| none | 100% | 148 W | 100% |
+| **2700** | 91% | 113 W | **+20%** |
+| 2500 | 84% | 91 W | +36% |
+
+- On the RTX 3060 Ti a lock did not pay off: at 1600 MHz it cost 3% speed for 2% less power.
+- Leave the memory clock at stock. The low memory clock used for Pearl (810 MHz) makes SWX-04 about 40% and SWX-01 about 85% slower on the RTX 3060 Ti.
+- Every card is different. If the miner stops with a GPU error, lower the core offset. On two of our RTX 3060 Ti, +250 was too much.
+- We have not tested settings for other cards. Tell us in [Issues](https://github.com/warlocksingh/hp/issues) what works for yours.
+
+HPminer never changes your clocks, voltage, power limit or fans.
+
 ## 🖥️ The screen
 
 | Line | What it tells you |
