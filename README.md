@@ -2,7 +2,7 @@
 
 # ⚡ HPminer
 
-[![Latest version 1.41](assets/latest.svg)](https://github.com/warlocksingh/hp/releases/latest)
+[![Latest version 1.42](assets/latest.svg)](https://github.com/warlocksingh/hp/releases/latest)
 [![0% dev fee on Himpool](assets/fee.svg)](#-coins-and-dev-fee)
 [![HiveOS and Linux](assets/systems.svg)](#-hiveos)
 [![Total downloads](assets/downloads.svg)](https://github.com/warlocksingh/hp/releases)
@@ -19,8 +19,8 @@
 
 | Field | Value |
 |---|---|
-| Miner name | `hpminer1.41` |
-| Installation URL | `https://github.com/warlocksingh/hp/releases/download/1.41/hpminer1.41.tar.gz` |
+| Miner name | `hpminer1.42` |
+| Installation URL | `https://github.com/warlocksingh/hp/releases/download/1.42/hpminer1.42.tar.gz` |
 | Hash algorithm | leave empty |
 | Wallet and worker template | your `swnm1...` address |
 | Pool URL | `https://eu.himpool.com:1594` |
@@ -35,8 +35,8 @@ Himpool servers: `eu`, `in`, `ca` and `ru`, for example `https://in.himpool.com:
 ## 🐧 Linux
 
 ```
-wget https://github.com/warlocksingh/hp/releases/download/1.41/hpminer1.41.tar.gz
-tar xzf hpminer1.41.tar.gz && cd hpminer1.41
+wget https://github.com/warlocksingh/hp/releases/download/1.42/hpminer1.42.tar.gz
+tar xzf hpminer1.42.tar.gz && cd hpminer1.42
 ./hpminer --algo swnm --backend cuda --pool https://eu.himpool.com:1594 --wallet swnm1YOURADDRESS --worker rig1
 ```
 
@@ -51,22 +51,28 @@ Check the download with `sha256sum` against the `.sha256` file next to it.
 
 The dev fee is one minute of mining in every 100. The miner's screen shows the fee and says when that minute starts and ends.
 
-Tested on the RTX 3060 Ti and RTX 5060 Ti. The other cards are built for but not tested yet: your numbers are welcome in [Issues](https://github.com/warlocksingh/hp/issues).
+We test every version on the RTX 3060 Ti and RTX 5060 Ti. Miners also run it on the other cards in the table below.
 
 ## 🚀 Speed on Swanomaly
 
-The chain changes the model with every block, and each model has its own speed. A jump in your hashrate is normal. Measured with HPminer 1.41, driver 595.91:
+The chain changes the model with every block, and each model has its own speed. A jump in your hashrate is normal. All numbers are MH/s per card, and the power is what the cards were set to.
 
-| Model | RTX 3060 Ti (100 W limit) | RTX 5060 Ti (150 W limit) | RTX 5060 Ti since our first release |
-|---|---|---|---|
-| SWX-04 | 124 - 133 MH/s | 208 MH/s | 2.8x |
-| PHY-12 | 21.0 - 22.2 MH/s | 36.9 MH/s | 20x |
-| FIN-01 | 10.2 - 10.8 MH/s | 16.3 MH/s | 3.1x |
-| SWX-01 | 7.75 - 9.09 MH/s | 20.4 MH/s | 9.4x |
-| SPA-06 | 3.28 - 3.81 MH/s | 7.90 MH/s | 11.6x |
-| ATM-04 | 1.53 - 1.62 MH/s | 2.73 MH/s | 10x |
+| Card (power limit) | SWX-04 | PHY-12 | FIN-01 | SWX-01 | SPA-06 | ATM-04 |
+|---|---|---|---|---|---|---|
+| **RTX 5090** (575 W) | 975 | 156 | 72 | 68 | 33 | 11.8 |
+| **RTX 5070 Ti** (270 - 280 W) | 458 | 77 | 34.6 | 41 | 17.1 | 5.8 |
+| **RTX 5060 Ti** (150 W) ⭐ | 207 | 36.9 | 16.2 | 20.4 | 7.8 | 2.7 |
+| **RTX 4090** (350 - 450 W) | 817 | 126 | 54 | 54 | 27 | 9.1 |
+| **RTX 4070 Ti SUPER** (285 W) | 396 | 58 | 26.9 | 32 | 14.0 | 4.4 |
+| **RTX 4070 Ti** (165 W) | 357 | 56 | 24.4 | 26 | 11.5 | 4.0 |
+| **RTX 4070 SUPER** (165 - 220 W) | 336 | 49 | 22.8 | 28 | 11.9 | 3.7 |
+| **RTX 4060 Ti** (150 - 165 W) | 231 | 35 | 15.8 | 18.8 | 7.8 | 2.6 |
+| **RTX 3060 Ti** (100 W) ⭐ | 128 | 21.5 | 10.5 | 8.4 | 4.5 | 1.6 |
+| **CMP 90HX** (180 W) | 191 | 30 | 14.3 | 11.6 | 5.2 | 2.2 |
 
-The RTX 3060 Ti column is the range over five cards. One hash is one full simulation run, and every share is checked again on the CPU before it is sent.
+⭐ Measured by us with HPminer 1.42 (RTX 3060 Ti: mean of five cards). The other rows are what cards of miners on Himpool reported with 1.39 to 1.41, the middle value of all cards of that type. Their clocks and settings differ, so take them as a guide. The faster SPA-06 of 1.42 is not in those rows.
+
+One hash is one full simulation run, and every share is checked again on the CPU before it is sent.
 
 ## 🖥️ The screen
 
@@ -76,8 +82,8 @@ The RTX 3060 Ti column is the range over five cards. One hash is one full simula
 | ⛳ Work | block, share difficulty, network difficulty, expected time per share and per block |
 | ✨ Luck | your shares and blocks against what the maths expects |
 | ⏩ Model | the model that is running, in its own colour |
-| ⏰ Times | how long each model has run since the start, and its average speed |
-| Table | speed, target, shares, temperature, power, power limit and efficiency of each card |
+| Cards table | speed, target, shares, temperature, power, power limit and efficiency of each card |
+| ⏰ Models table | for each model: average hashrate, average time per turn, turns, total time and share of the time |
 
 `Target` is the best steady speed the card has reached on the running model. `%Tgt` well below 95% means that something slows the card down.
 
@@ -97,7 +103,7 @@ Measure your cards without a pool: `engines/hpminer-swnm --bench`. Check that th
 
 | What you see | What to do |
 |---|---|
-| HiveOS does not install the miner | the miner name must be exactly `hpminer1.41`, and the URL must have the same version twice |
+| HiveOS does not install the miner | the miner name must be exactly `hpminer1.42`, and the URL must have the same version twice |
 | `idle` on a card | the self-test failed or there is no work yet; look at the lines above the table |
 | squares instead of icons | set `HP_ICONS=never` |
 | speed drops suddenly | the model changed: look at the Model line and the speed table above |
@@ -111,7 +117,7 @@ Measure your cards without a pool: `engines/hpminer-swnm --bench`. Check that th
 
 **AMD cards?** Not supported. HPminer is for NVIDIA RTX cards.
 
-**Windows?** There is a [test build](https://github.com/warlocksingh/hp/releases/tag/1.41-windows-test) for SWNM with a guide inside. We have not run it on a Windows PC yet, so please tell us in [Issues](https://github.com/warlocksingh/hp/issues) how it goes.
+**Windows?** There is a [test build](https://github.com/warlocksingh/hp/releases/tag/1.42-windows-test) for SWNM with a guide inside. We have not run it on a Windows PC yet, so please tell us in [Issues](https://github.com/warlocksingh/hp/issues) how it goes.
 
 ## 📄 License
 
