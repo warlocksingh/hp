@@ -1,3 +1,5 @@
+<a href="https://himpool.com"><img src="assets/himpool.png" alt="Himpool" width="140" align="right"></a>
+
 # ⚡ HPminer
 
 [![Latest version 1.41](assets/latest.svg)](https://github.com/warlocksingh/hp/releases/latest)
