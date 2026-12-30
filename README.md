@@ -2,12 +2,12 @@
 
 # ⚡ HPminer
 
-[![Latest version 1.43](assets/latest.svg)](https://github.com/warlocksingh/hp/releases/latest)
-[![0% dev fee on Himpool](assets/fee.svg)](#-coins-and-dev-fee)
+[![Latest version 1.44](assets/latest.svg)](https://github.com/warlocksingh/hp/releases/latest)
+[![Dev fee: SWNM 1%, Pearl 0%](assets/fee.svg)](#-coins-and-dev-fee)
 [![HiveOS and Linux](assets/systems.svg)](#-hiveos)
 [![Total downloads](assets/downloads.svg)](https://github.com/warlocksingh/hp/releases)
 
-⛏️ NVIDIA GPU miner by [Himpool](https://himpool.com) for **HiveOS** and **Linux**. ✅ **No dev fee on Himpool.**
+⛏️ NVIDIA GPU miner by [Himpool](https://himpool.com) for **HiveOS** and **Linux**. Dev fee: Swanomaly 1%, Pearl 0%.
 
 [🐝 HiveOS](#-hiveos) · [🐧 Linux](#-linux) · [🪙 Coins and fee](#-coins-and-dev-fee) · [🚀 Speed](#-speed-on-swanomaly) · [🖥️ Screen](#%EF%B8%8F-the-screen) · [🔧 Options](#-options) · [🩹 Problems](#-problems) · [❓ Questions](#-questions)
 
@@ -19,8 +19,8 @@
 
 | Field | Value |
 |---|---|
-| Miner name | `hpminer1.43` |
-| Installation URL | `https://github.com/warlocksingh/hp/releases/download/1.43/hpminer1.43.tar.gz` |
+| Miner name | `hpminer1.44` |
+| Installation URL | `https://github.com/warlocksingh/hp/releases/download/1.44/hpminer1.44.tar.gz` |
 | Hash algorithm | leave empty |
 | Wallet and worker template | your `swnm1...` address |
 | Pool URL | `https://eu.himpool.com:1594` |
@@ -35,8 +35,8 @@ Himpool servers: `eu`, `in`, `ca` and `ru`, for example `https://in.himpool.com:
 ## 🐧 Linux
 
 ```
-wget https://github.com/warlocksingh/hp/releases/download/1.43/hpminer1.43.tar.gz
-tar xzf hpminer1.43.tar.gz && cd hpminer1.43
+wget https://github.com/warlocksingh/hp/releases/download/1.44/hpminer1.44.tar.gz
+tar xzf hpminer1.44.tar.gz && cd hpminer1.44
 ./hpminer --algo swnm --backend cuda --pool https://eu.himpool.com:1594 --wallet swnm1YOURADDRESS --worker rig1
 ```
 
@@ -44,10 +44,10 @@ Check the download with `sha256sum` against the `.sha256` file next to it.
 
 ## 🪙 Coins and dev fee
 
-| Coin | Algorithm | Cards | Dev fee on Himpool | Dev fee on other pools |
-|---|---|---|---|---|
-| Swanomaly (SWNM) | swanomaly | RTX 30, 40 and 50 series | **0%** | 1% |
-| Pearl (PRL) | pearlhash | RTX 30, 40 and 50 series | **0%** | 0% |
+| Coin | Algorithm | Cards | Dev fee |
+|---|---|---|---|
+| Swanomaly (SWNM) | swanomaly | RTX 30, 40 and 50 series | 1% on every pool, Himpool included |
+| Pearl (PRL) | pearlhash | RTX 30, 40 and 50 series | **0%** |
 
 The dev fee is one minute of mining in every 100. The miner's screen shows the fee and says when that minute starts and ends.
 
@@ -70,7 +70,7 @@ The chain changes the model with every block, and each model has its own speed. 
 | **RTX 3060 Ti** (100 W) ⭐ | 134 | 24.0 | 11.0 | 8.9 | 4.7 | 1.7 |
 | **CMP 90HX** (180 W) | 191 | 30 | 14.3 | 11.6 | 5.2 | 2.2 |
 
-⭐ Measured by us with HPminer 1.43 and a core clock offset (RTX 3060 Ti +150, mean of five cards; RTX 5060 Ti +250). The other rows are what cards of miners on Himpool reported with 1.39 to 1.41, the middle value of all cards of that type. Their clocks and settings differ, so take them as a guide. The later gains on SPA-06 and PHY-12 are not in those rows.
+⭐ Measured by us with HPminer 1.43 and a core clock offset (RTX 3060 Ti +150, mean of five cards; RTX 5060 Ti +250). The other rows are what cards of miners on Himpool reported with 1.39 to 1.41, the middle value of all cards of that type. Their clocks and settings differ, so take them as a guide. The later gains on SPA-06 and PHY-12 are not in those rows. HPminer 1.44 adds up to +51% on SWX-04 and +78% on SWX-01 for RTX 30 cards with a low memory clock; that is not in these rows.
 
 One hash is one full simulation run, and every share is checked again on the CPU before it is sent.
 
@@ -129,7 +129,7 @@ Measure your cards without a pool: `engines/hpminer-swnm --bench`. Check that th
 
 | What you see | What to do |
 |---|---|
-| HiveOS does not install the miner | the miner name must be exactly `hpminer1.43`, and the URL must have the same version twice |
+| HiveOS does not install the miner | the miner name must be exactly `hpminer1.44`, and the URL must have the same version twice |
 | `idle` on a card | the self-test failed or there is no work yet; look at the lines above the table |
 | squares instead of icons | set `HP_ICONS=never` |
 | speed drops suddenly | the model changed: look at the Model line and the speed table above |
@@ -137,13 +137,13 @@ Measure your cards without a pool: `engines/hpminer-swnm --bench`. Check that th
 
 ## ❓ Questions
 
-**What does the dev fee do?** On Himpool nothing: it is 0%. On other pools the miner mines one minute in every 100 for its developer, and the screen says when. Pearl has no fee.
+**What does the dev fee do?** On Swanomaly the miner mines one minute in every 100 for its developer, on every pool, Himpool included, and the screen says when. Since 1.44; until 1.43 Himpool was free. Pearl has no fee.
 
 **What is the card report?** So that we can make HPminer faster on more cards, it tells Himpool its version, the system, the driver version, and for each card the name, power limit, clocks, and mean speed and power per model. No serial number, no computer name, nothing about other pools. It is sent every 15 minutes on Himpool; on other pools only during the dev fee minute. `--report off` ends it.
 
 **AMD cards?** Not supported. HPminer is for NVIDIA RTX cards.
 
-**Windows?** There is a [test build](https://github.com/warlocksingh/hp/releases/tag/1.43-windows-test) for SWNM with a guide inside. We have not run it on a Windows PC yet, so please tell us in [Issues](https://github.com/warlocksingh/hp/issues) how it goes.
+**Windows?** There is a [test build](https://github.com/warlocksingh/hp/releases/tag/1.44-windows-test) for SWNM with a guide inside. We have not run it on a Windows PC yet, so please tell us in [Issues](https://github.com/warlocksingh/hp/issues) how it goes.
 
 ## 📄 License
 
